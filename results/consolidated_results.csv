@@ -1,0 +1,5 @@
+﻿Dataset,Model,Training,Accuracy (%),Macro-F1 (%),Δ Accuracy (pp),Δ Macro-F1 (pp)
+AG,BiGRU,Real,86.01 ± 0.59,86.00 ± 0.59,Reference,Reference
+AG,BiGRU,Real + synthetic,86.11 ± 0.35,86.09 ± 0.35,0.10 ± 0.74,0.09 ± 0.75
+FordA,GRU,Real,91.94 ± 0.95,91.94 ± 0.95,Reference,Reference
+FordA,GRU,Real + synthetic,90.73 ± 1.46,90.73 ± 1.46,-1.21 ± 2.02,-1.21 ± 2.02

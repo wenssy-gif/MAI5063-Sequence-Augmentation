@@ -1,0 +1,5 @@
+dataset,seed,label,target,screened,rejected_quality,rejected_copy,accepted,mean_raw_sd
+AG,11,World,540,540,0,0,540,
+AG,11,Sports,540,540,0,0,540,
+AG,11,Business,540,540,0,0,540,
+AG,11,Sci/Tech,540,540,0,0,540,

@@ -1,0 +1,7 @@
+dataset,seed,fixed,new_errors,both_wrong,both_right
+AG,11,222,279,792,6307
+AG,22,247,217,855,6281
+AG,33,296,247,778,6279
+FordA,11,31,56,63,1170
+FordA,22,30,67,76,1147
+FordA,33,55,41,64,1160

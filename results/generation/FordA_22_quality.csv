@@ -1,0 +1,3 @@
+dataset,seed,label,target,screened,rejected_quality,rejected_copy,accepted,mean_raw_sd
+FordA,22,−1,157,157,0,0,157,0.7025871466679178
+FordA,22,+1,149,149,0,0,149,0.7129100393128875
