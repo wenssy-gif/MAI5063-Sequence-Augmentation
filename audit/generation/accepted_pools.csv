@@ -1,0 +1,7 @@
+﻿dataset,seed,per_class,total,unique,train_matches,validation_matches,test_matches
+AG,11,540 / 540 / 540 / 540,2160,2160,0,0,0
+AG,22,540 / 540 / 540 / 540,2160,2160,0,0,0
+AG,33,540 / 540 / 540 / 540,2160,2160,0,0,0
+FordA,11,157 / 149,306,306,0,0,0
+FordA,22,157 / 149,306,306,0,0,0
+FordA,33,157 / 149,306,306,0,0,0

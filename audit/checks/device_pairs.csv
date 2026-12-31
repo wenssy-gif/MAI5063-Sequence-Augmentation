@@ -1,0 +1,7 @@
+﻿dataset,seed,aug,generator,real,matched
+AG,11,CPU,CPU,CPU,True
+AG,22,Tesla T4,Tesla T4,CPU,False
+AG,33,Tesla T4,Tesla T4,Tesla T4,True
+FordA,11,CPU,CPU,CPU,True
+FordA,22,Tesla T4,Tesla T4,Tesla T4,True
+FordA,33,Tesla T4,Tesla T4,Tesla T4,True

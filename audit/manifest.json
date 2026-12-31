@@ -1,0 +1,64 @@
+{
+  "matches_archived_outputs": true,
+  "output_fingerprint": "fa73e8115a48bea1912c2817b1c8e5439d08ccc5830c7e223f7e6520542a35ce",
+  "protocol": {
+    "mode": "full",
+    "version": "v1",
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "split_seed": 42,
+    "extra": 0.1,
+    "epochs": {
+      "text_gen": 8,
+      "signal_gen": 60,
+      "AG": 10,
+      "FordA": 35
+    },
+    "batch": 64,
+    "AG": "https://raw.githubusercontent.com/mhjabreel/CharCnn_Keras/master/data/ag_news_csv/",
+    "FordA": "https://raw.githubusercontent.com/hfawaz/cd-diagram/master/FordA/",
+    "ids": [
+      "34e9127019ec99bceb9bb56124ceb6f068713a784a195a6b07870fd0707e3fbf",
+      "8fdf545b2a72654ede4f55dd95e411bda2f404a2a190d537c1b877117ab0c9db",
+      "00b7f0e1e5a4c3ded1b7e69646e78e190c88002fb6b117aacabb042a96768a8b",
+      "4a7d9983eaa727126c22a6d3c4167b9da8bee3c943809ce076875e9d50d45be7"
+    ],
+    "data_sha256": "e15bdec4ed5f049414b5abf7bdb039f14f6c09999a8f5f34c15db3ab26fae599"
+  },
+  "completion": {
+    "evaluation": "official_test",
+    "run_id": "008ade36ac",
+    "rows": 12,
+    "seeds": [
+      11,
+      22,
+      33
+    ]
+  },
+  "source_sha256": "e15bdec4ed5f049414b5abf7bdb039f14f6c09999a8f5f34c15db3ab26fae599",
+  "archive_sha256": "1a39baf9c1921d42001be1558b1671ee48ce249ed4bb4a7cccfa6c6b50ea7555",
+  "final_session": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "cuda": "13.0",
+    "device": "Tesla T4"
+  },
+  "audit_environment": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "ipython": "7.34.0",
+    "python": "3.13.18"
+  },
+  "scope": "Saved predictions and history only. No retraining or new inference.",
+  "human_ratings": "Blank worksheet only",
+  "classifier_evaluations": 12,
+  "fits": 18
+}

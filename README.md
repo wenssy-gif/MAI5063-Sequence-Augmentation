@@ -3,7 +3,9 @@
 **MAI5063 Assignment 2 · Appendix A**  
 Does adding one synthetic example per ten real examples improve recurrent classification? In three paired runs, mean accuracy rose by 0.10 percentage points on AG News and fell by 1.21 points on FordA. The direction changed across seeds on both tasks.
 
-[Open the notebook in Colab](https://colab.research.google.com/github/wenssy-gif/MAI5063-Sequence-Augmentation/blob/main/Sequence_Augmentation.ipynb) · [Browse the source](Sequence_Augmentation.ipynb) · [See all results](results/) · [Browse figures](figures/)
+[Open the enhanced notebook in Colab](https://colab.research.google.com/github/wenssy-gif/MAI5063-Sequence-Augmentation/blob/main/Sequence_Augmentation_Enhanced.ipynb) · [View Parts A and B](Sequence_Augmentation_Enhanced.ipynb) · [Audit tables and figures](audit/) · [Original results](results/) · [Original figures](figures/)
+
+The [snapshot cited in the report](https://github.com/wenssy-gif/MAI5063-Sequence-Augmentation/tree/23d471f511af44cb48f9fe6e59f604d2491ddcf7) remains available. This edition adds Part B and its saved evidence for the same experiment. The [original Part A notebook](Sequence_Augmentation.ipynb) is still available separately.
 
 ## A1 · Official test results
 
@@ -29,23 +31,34 @@ Values are means and sample standard deviations over seeds 11, 22 and 33 on the 
 | Section 5 · Table 3 | [Per-class metrics](results/per_class_metrics.csv) · [Confusion tables](results/confusion/) · [AG News](figures/AG_confusion.png) · [FordA](figures/FordA_confusion.png) | Rows are true classes. The diagonal gives mean recall in percent. Business recall rose while Sci/Tech recall fell. |
 | Section 5 · Error analysis | [Error counts](results/changed_errors.csv) · [FordA examples](figures/FordA_changed_cases.png) · [Predictions](results/predictions/) | For each seed, subtract newly introduced errors from corrected errors to obtain the net change in correct decisions. |
 
+## Part B · What the averages hide
+
+Sci/Tech recall fell in all three seeds (mean −2.51 pp), even though average AG News accuracy rose slightly. FordA class −1 recall also fell in every seed (mean −3.33 pp). The [audit guide](audit/README.md) links these results to the report and explains the overlap, hardware and generator checks.
+
+![Change in recall by class and seed](audit/figures/recall_by_seed.png)
+
 ## A3 · Verify the scores without training
 
-Download the repository using **Code → Download ZIP** and extract it. From the extracted directory, run the following command with Python 3.9 or later. The [verification script](verify_results.py) uses only the standard library.
+Download the repository using **Code → Download ZIP** and extract it. From the extracted directory, run the following commands with Python 3.9 or later. Both scripts use only the standard library.
 
 ```sh
 python3 verify_results.py
+python3 verify_audit.py
 ```
 
-The script recomputes accuracy and macro-F1 from all 12 prediction files. It checks all six paired changes and the four rows in Table 2. Each row ID refers to a position in the official test split. AG News labels 0–3 are World, Sports, Business and Sci/Tech. FordA indices 0 and 1 correspond to source labels −1 and +1.
+[The first script](verify_results.py) recomputes accuracy and macro-F1 from all 12 prediction files. It checks all six paired changes and the four rows in Table 2. Each row ID refers to a position in the official test split. AG News labels 0–3 are World, Sports, Business and Sci/Tech. FordA indices 0 and 1 correspond to source labels −1 and +1.
+
+[The second script](verify_audit.py) checks the additional audit results, including per-class recall, error transitions and the matched-device comparison. See the [audit guide](audit/) for its scope.
 
 ## A4 · Repeat the experiment
 
-1. Open the notebook in Colab. A T4 GPU is recommended. The public copy has cleared outputs, neutral folder names and temporary storage by default. The recorded results are stored separately in this repository.
-2. For a short validation check, set `QUICK = True`. For the reported protocol, use `QUICK = False` and run all cells. The notebook downloads [AG News](https://huggingface.co/datasets/fancyzhx/ag_news) and [FordA](https://www.timeseriesclassification.com/description.php?Dataset=FordA) from public sources.
+1. Open the enhanced notebook in Colab. A T4 GPU is recommended. The public copy has cleared outputs, neutral folder names and temporary storage by default. The recorded results are stored separately in this repository.
+2. For a short validation check, set `QUICK = True` and stop at the end of Part A. For the reported protocol, use `QUICK = False` and run all cells. The notebook downloads [AG News](https://huggingface.co/datasets/fancyzhx/ag_news) and [FordA](https://www.timeseriesclassification.com/description.php?Dataset=FordA) from public sources.
 3. To keep intermediate work across Colab sessions, set `SAVE_DRIVE = True` before execution. Change `VERSION` if modifying the method so that earlier fitted weights are not reused.
-4. The full protocol trains six generators and twelve classifiers. It uses a topic-conditioned GRU for text and a conditional VAE for engine signals. Each augmented fit adds 2,160 generated articles or 306 generated traces. The final cell checks the outputs and writes an evidence archive.
+4. The full protocol trains six generators and twelve classifiers. It uses a topic-conditioned GRU for text and a conditional VAE for engine signals. Each augmented fit adds 2,160 generated articles or 306 generated traces. Part A section 13 checks the outputs and writes the evidence archive.
+5. Continue in the same runtime with `LOCAL_FOLDER` empty. Part B reads `MAI5063_full_evidence.zip` and `source_data/official_v1.npz` from Part A. The public audit summaries cannot replace these files. The protocol check may stop if a mirror, cache checksum or split differs. Interpret new predictions separately from the saved results.
 
-The final session recorded Python 3.13.18, PyTorch 2.14.1+cu130, NumPy 2.4.6, pandas 2.2.3 and scikit-learn 1.6.1. Seven fits ran on CPU and eleven on a Tesla T4. The AG News seed 22 baseline and augmented classifier ran on different devices. Exact numerical reproduction may vary. Three AG News texts occurred in both fitting and test data. No exact FordA overlap was found.
+The final session recorded Python 3.13.18, PyTorch 2.14.1+cu130, NumPy 2.4.6, pandas 2.2.3 and scikit-learn 1.6.1. Seven fits ran on CPU and eleven on a Tesla T4. The AG News seed 22 baseline and augmented classifier ran on different devices. Exact numerical reproduction may vary. Three normalised AG News texts occurred in both fitting and test data. Four test rows matched at the encoded input level. No exact FordA overlap was found.
 
 This public appendix excludes the personal report, individual assessment notes, cloud session metadata, raw datasets, original article excerpts and trained weights.
+

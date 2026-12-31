@@ -1,0 +1,4 @@
+﻿representation,repeated_train,train_val,train_test,val_test,affected_test_rows
+AG normalised text,5,1,3,0,3
+AG encoded tokens,7,1,4,0,4
+FordA readings,0,0,0,0,0

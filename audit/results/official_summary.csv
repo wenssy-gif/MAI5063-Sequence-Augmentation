@@ -1,0 +1,5 @@
+﻿dataset,training,accuracy_pct,macro_f1_pct,delta_accuracy_pp,delta_macro_f1_pp
+AG,real,86.01 ± 0.59,86.00 ± 0.59,Reference,Reference
+AG,aug,86.11 ± 0.35,86.09 ± 0.35,0.10 ± 0.74,0.09 ± 0.75
+FordA,real,91.94 ± 0.95,91.94 ± 0.95,Reference,Reference
+FordA,aug,90.73 ± 1.46,90.73 ± 1.46,-1.21 ± 2.02,-1.21 ± 2.02
